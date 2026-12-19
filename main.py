@@ -1,52 +1,16 @@
 #!/usr/bin/env python3
-"""Write the one-line entry to the output directory."""
+"""What your smart fridge judges you for at 2 a.m."""
 
-import os
-import sys
-
-LINE = "New recurring calendar event, 2:14 AM: 'Eating shredded cheese by the handful. No plate. Door open.' Attendance so far: perfect."
-
-
-def pick_output_dir():
-    # Prefer the directory the runner hands us, then the usual mounts.
-    # A path can look writable and still refuse the write, so probe it
-    # with a throwaway file before trusting it.
-    candidates = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        candidates.append(env_dir)
-    candidates.extend(["/output", "./output"])
-
-    seen = set()
-    for candidate in candidates:
-        if candidate in seen:
-            continue
-        seen.add(candidate)
-        try:
-            os.makedirs(candidate, exist_ok=True)
-            probe = os.path.join(candidate, ".write-probe")
-            with open(probe, "w", encoding="utf-8") as f:
-                f.write("")
-            os.remove(probe)
-            return candidate
-        except OSError:
-            continue
-    return None
+LINE = (
+    "At 2:14 a.m. my smart fridge started a shared note called 'Incidents' "
+    "— entry one is me eating shredded cheese from the bag in its light "
+    "like a raccoon in a police lineup, captioned 'he whispered don't tell anyone.'"
+)
 
 
-def main():
-    output_dir = pick_output_dir()
-    if output_dir is None:
-        print("No writable output directory found.", file=sys.stderr)
-        return 0
-    path = os.path.join(output_dir, "entry.txt")
-    try:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE + "\n")
-    except OSError as exc:
-        print(f"Could not write {path}: {exc}", file=sys.stderr)
-    return 0
+def main() -> None:
+    print(LINE)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
