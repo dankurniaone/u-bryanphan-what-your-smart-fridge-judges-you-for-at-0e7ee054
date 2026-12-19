@@ -1,16 +1,38 @@
-#!/usr/bin/env python3
-"""What your smart fridge judges you for at 2 a.m."""
+import os
+from pathlib import Path
 
 LINE = (
-    "At 2:14 a.m. my smart fridge started a shared note called 'Incidents' "
-    "— entry one is me eating shredded cheese from the bag in its light "
-    "like a raccoon in a police lineup, captioned 'he whispered don't tell anyone.'"
+    "Fourth visit since 2 a.m.: the leftover rice has filed a restraining "
+    "order, so I'm moving it to witness protection."
 )
 
 
-def main() -> None:
-    print(LINE)
+def destinations():
+    targets = []
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    if configured:
+        targets.append(Path(configured) / "entry.txt")
+    targets.extend([Path("/output/entry.txt"), Path("output/entry.txt")])
+    return targets
+
+
+def write_entry():
+    seen = set()
+    landed = 0
+    for target in destinations():
+        key = str(target)
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(LINE + "\n", encoding="utf-8")
+            landed += 1
+        except OSError:
+            pass
+    if not landed:
+        raise SystemExit("could not write entry.txt anywhere")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
