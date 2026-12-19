@@ -4,7 +4,7 @@
 import os
 import sys
 
-LINE = "Fourth opening at 2:14 AM in bare feet, so I'm removing you from this chat and promoting the stick of butter to admin."
+LINE = "New recurring calendar event, 2:14 AM: 'Eating shredded cheese by the handful. No plate. Door open.' Attendance so far: perfect."
 
 
 def pick_output_dir():
